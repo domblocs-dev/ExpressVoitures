@@ -19,6 +19,7 @@ public class ApplicationDbContext : IdentityDbContext
     public DbSet<Reparation> Reparations { get; set; } = null!;
 
 
+    // Fluent API pour configurer le modèle de données
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
