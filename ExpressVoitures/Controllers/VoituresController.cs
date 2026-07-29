@@ -62,7 +62,7 @@ public class VoituresController : Controller
                 Annee = form.Annee,
                 CodeVIN = form.CodeVIN,
                 Finition = form.Finition,
-                ModeleId = form.ModeleId.Value,
+                ModeleId = form.ModeleId!.Value,
                 Vente = new Vente
                 {
                     PrixAchat = form.PrixAchat,
@@ -126,7 +126,7 @@ public class VoituresController : Controller
 
         if (ModelState.IsValid)
         {
-            var type = await _context.TypeReparations.FindAsync(form.TypeReparationId.Value);
+            var type = await _context.TypeReparations.FindAsync(form.TypeReparationId!.Value);
             if (type == null)
             {
                 return NotFound();
@@ -292,7 +292,7 @@ public class VoituresController : Controller
         voiture.Annee = form.Annee;
         voiture.CodeVIN = form.CodeVIN;
         voiture.Finition = form.Finition;
-        voiture.ModeleId = form.ModeleId.Value;
+        voiture.ModeleId = form.ModeleId!.Value;
 
         // Mise à jour de la Vente
         var vente = voiture.Vente;
