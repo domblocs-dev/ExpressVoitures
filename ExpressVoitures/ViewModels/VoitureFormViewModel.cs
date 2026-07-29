@@ -7,8 +7,8 @@ public class VoitureFormViewModel : IValidatableObject
     public int Id { get; set; }
 
     // --- Voiture ---
-    [Range(1, int.MaxValue, ErrorMessage = "Veuillez choisir un modèle.")]
-    public int ModeleId { get; set; }
+    [Required(ErrorMessage = "Veuillez choisir un modèle.")]
+    public int? ModeleId { get; set; }
 
     [Required(ErrorMessage = "L'année est obligatoire.")]
     public int Annee { get; set; }
